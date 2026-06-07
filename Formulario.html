@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barnilandia - Elige tu Destino</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght=200;300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000000; /* Fondo negro puro */
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .container.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: #ff0000; /* Rojo */
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #0055ff; /* Azul estético */
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+        }
+
+        /* CONTENEDOR HORIZONTAL */
+        .menu-flex {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* DISEÑO DE LAS TARJETAS (CARDS) */
+        .option-card {
+            background-color: transparent;
+            border: 1px solid #0055ff;
+            border-radius: 15px;
+            width: 300px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .option-card:hover {
+            transform: translateY(-8px);
+            border-color: #00d2ff;
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.25);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background-color: #080808;
+            border: 1px solid rgba(0, 85, 255, 0.15);
+            transition: border-color 0.4s ease;
+        }
+
+        .option-card:hover .card-img {
+            border-color: rgba(0, 210, 255, 0.4);
+        }
+
+        .menu-btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: 2px solid #0055ff;
+            color: #00d2ff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+
+        .menu-btn:hover {
+            background-color: #0055ff;
+            color: #000000;
+            border-color: #00d2ff;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+            cursor: pointer;
+        }
+
+        .description {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: #cccccc;
+            line-height: 1.4;
+        }
+
+        /* ==========================================================
+           CINEMÁTICA DE TEXTO DE INTRODUCCIÓN (BLUR + GLOW)
+           ========================================================== */
+        .intro-text-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000000;
+            z-index: 20000;
+            padding: 40px;
+            transition: opacity 0.5s ease;
+        }
+
+        .intro-message {
+            font-size: 2rem;
+            font-weight: 200;
+            color: #ffffff;
+            letter-spacing: 3px;
+            line-height: 1.6;
+            max-width: 850px;
+            display: none; 
+            opacity: 0;
+            text-align: center;
+        }
+
+        .animate-text {
+            display: block;
+            animation: cinematicText 3.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes cinematicText {
+            0% {
+                opacity: 0;
+                filter: blur(20px);
+                transform: scale(0.92) translateY(20px);
+                text-shadow: 0 0 0px rgba(255, 0, 127, 0);
+            }
+            15% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: scale(1) translateY(0px);
+                text-shadow: 0 0 20px rgba(255, 0, 127, 0.4), 0 0 40px rgba(255, 0, 127, 0.2);
+            }
+            85% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: scale(1.03) translateY(-5px);
+                text-shadow: 0 0 25px rgba(255, 0, 127, 0.5), 0 0 50px rgba(255, 0, 127, 0.2);
+            }
+            100% {
+                opacity: 0;
+                filter: blur(15px);
+                transform: scale(1.06) translateY(-25px);
+                text-shadow: 0 0 0px rgba(255, 0, 127, 0);
+            }
+        }
+
+        /* ==========================================================
+           ONDAS EXPANSIVAS NEÓN ROSADAS
+           ========================================================== */
+        .wave-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 10000; 
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        .wave {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,0,127,1) 0%, rgba(255,102,178,0.5) 40%, rgba(0,0,0,0) 70%);
+            width: 10vw;
+            height: 10vw;
+            opacity: 0;
+            filter: blur(20px);
+            animation: waveExplosion 0.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; 
+        }
+
+        .wave-1 { animation-delay: 0s; }
+        .wave-2 { animation-delay: 0.08s; }
+        .wave-3 { animation-delay: 0.15s; }
+
+        @keyframes waveExplosion {
+            0% { width: 5vw; height: 5vw; opacity: 1; }
+            100% { width: 250vw; height: 250vw; opacity: 0; }
+        }
+
+        /* ==========================================================
+           CAPA SOBREPUESTA DEL STICKER
+           ========================================================== */
+        .sticker-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.4);
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        .sticker-box {
+            position: relative;
+            width: 230px;
+            height: 230px;
+            animation: popInSticker 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            filter: drop-shadow(0 0 25px rgba(255, 0, 127, 0.8));
+        }
+
+        .tenor-gif-embed, .tenor-gif-embed iframe, .tenor-gif-embed div {
+            background-color: transparent !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+
+        @keyframes popInSticker {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="intro-text-overlay" id="textOverlay">
+        <div class="intro-message" id="msg1"></div>
+        <div class="intro-message" id="msg2"></div>
+    </div>
+
+    <div class="wave-container" id="explosionEffect">
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="wave wave-3"></div>
+    </div>
+
+    <div class="sticker-overlay" id="stickerIntro">
+        <div class="sticker-box">
+            <div class="tenor-gif-embed" data-postid="2912093415419701311" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+                <a href="https://tenor.com/view/abra%C3%A7ourso-gif-2912093415419701311">Abraçourso Sticker</a>
+            </div> 
+            <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+        </div>
+    </div>
+
+    <div class="container" id="mainMenu">
+        <h2>¿Por dónde quieres empezar?</h2>
+        <p class="subtitle">Cada rincón de este reino fue hecho pensando en ti</p>
+        
+        <div class="menu-flex">
+            <div class="option-card">
+                <img src="Images/Waist.hugs.jpeg" alt="Nuestro Viaje" class="card-img">
+                <a href="Examenes.html" class="menu-btn">Nuestro Viaje</a>
+                <p class="description">A mi no se me olvida nada pero veamos que tanto puedes recordar tu</p>
+            </div>
+
+            <div class="option-card">
+                <img src="Images/Como.quiero.jpg.jpeg" alt="Mis Sentimientos" class="card-img">
+                <a href="Sentimientos.html" class="menu-btn">Por Que y como Quiero a mi niña hermosa</a>
+                <p class="description">Entra si quieres saber la razon por la que estas dentro de Bernilandia (:</p>
+            </div>
+
+            <div class="option-card">
+                <img src="Images/Collage.png" alt="Nuestra Playlist" class="card-img">
+                <a href="Playlist.html" class="menu-btn">El Sonido Del Reino</a>
+                <p class="description">Sabes que amo la musica y a ti tambien</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const textOverlay = document.getElementById('textOverlay');
+            const msg1 = document.getElementById('msg1');
+            const msg2 = document.getElementById('msg2');
+            
+            const explosionEffect = document.getElementById('explosionEffect');
+            const stickerOverlay = document.getElementById('stickerIntro');
+            const mainMenu = document.getElementById('mainMenu');
+
+            // --- FILTRO CONTROLADOR DE RECARGAS O SEGUNDAS VISITAS ---
+            // Revisamos si la sesión ya registró una visualización de la intro
+            if (sessionStorage.getItem('introSeen') === 'true') {
+                // Borramos la capa de texto inmediatamente
+                textOverlay.remove();
+                // Mostramos el menú directo sin animaciones molestas
+                mainMenu.classList.add('active');
+                return; // Cortamos el código aquí para que no ejecute nada más
+            }
+
+            // --- DETECTOR DE PROCEDENCIA ---
+            const urlParams = new URLSearchParams(window.location.search);
+            const comingFromQuiz = urlParams.get('from') === 'quiz';
+
+            let totalSteps = 2; 
+
+            if (comingFromQuiz) {
+                // Si viene del examen, inyectamos tus textos de advertencia competitiva
+                msg1.innerHTML = "Memoria Puesta a Prueba 🙄";
+                msg2.innerHTML = "SI fallas practica mas, no acepto que tengas conocimiento pobre de Nuestro Viaje 🙄";
+                totalSteps = 2;
+            } else {
+                // Secuencia romántica tradicional
+                msg1.innerHTML = "Ves que si eres la niña mas hermosa del planeta 🙄";
+                msg2.innerHTML = "si no lo fueras no podrias tener acceso a Barnilandia";
+                
+                const msg3 = document.createElement('div');
+                msg3.id = "msg3";
+                msg3.className = "intro-message";
+                msg3.innerHTML = "Eres muy hermosa y Te Quiero Mucho";
+                textOverlay.appendChild(msg3);
+                totalSteps = 3;
+            }
+
+            // Marcamos inmediatamente que la intro ya fue vista para que una recarga la salte
+            sessionStorage.setItem('introSeen', 'true');
+
+            // --- LÓGICA DE TIEMPOS DINÁMICA ---
+            msg1.classList.add('animate-text');
+
+            setTimeout(() => {
+                msg1.remove(); 
+                msg2.classList.add('animate-text');
+            }, 3500);
+
+            if (totalSteps === 3) {
+                setTimeout(() => {
+                    msg2.remove();
+                    document.getElementById('msg3').classList.add('animate-text');
+                }, 7000);
+
+                setTimeout(() => { executeExplosion(); }, 10500);
+            } else {
+                setTimeout(() => { executeExplosion(); }, 7000);
+            }
+
+            function executeExplosion() {
+                textOverlay.style.opacity = '0';
+                
+                setTimeout(() => {
+                    textOverlay.remove();
+                }, 500);
+
+                explosionEffect.style.display = 'flex';
+                stickerOverlay.style.display = 'flex';
+                mainMenu.classList.add('active');
+
+                setTimeout(() => {
+                    if (explosionEffect) explosionEffect.remove();
+                }, 650);
+
+                setTimeout(() => {
+                    if (stickerOverlay) {
+                        stickerOverlay.style.opacity = '0';
+                        setTimeout(() => {
+                            stickerOverlay.remove();
+                        }, 600);
+                    }
+                }, 3000);
+            }
+        });
+    </script>
+
+</body>
+</html>

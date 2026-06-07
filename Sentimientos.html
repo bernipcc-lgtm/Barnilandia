@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barnilandia - Lo Que Siento Por Ti</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght=200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000000; /* Negro Puro */
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Botón de escape al menú */
+        .exit-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            border-bottom: 1px solid transparent;
+            z-index: 10;
+        }
+
+        .exit-btn:hover {
+            color: #ff007f;
+            border-color: #ff007f;
+        }
+
+        /* Encabezado Principal */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInBlur 1s ease forwards;
+        }
+
+        header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #ff0000; /* Rojo Barni */
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            font-weight: 200;
+            color: #00d2ff; /* Cian */
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* ==========================================
+           SECCIÓN 1: CONTADOR DE TIEMPO PREMIUM
+           ========================================== */
+        .counter-section {
+            width: 100%;
+            max-width: 700px;
+            margin-bottom: 60px;
+            text-align: center;
+            animation: fadeInBlur 1.2s ease forwards;
+        }
+
+        .counter-section h2 {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .time-box {
+            background: transparent;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.3);
+            padding: 15px 5px;
+            transition: all 0.5s ease;
+        }
+
+        .time-box:hover {
+            border-color: #ff007f;
+            transform: translateY(-3px);
+        }
+
+        .time-number {
+            font-size: 2.5rem;
+            font-weight: 200;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .time-label {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #00d2ff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* ==========================================
+           SECCIÓN 2: CARTA INTERACTIVA MÁQUINA DE ESCRIBIR
+           ========================================== */
+        .letter-section {
+            width: 100%;
+            max-width: 650px;
+            margin-bottom: 60px;
+            padding: 20px;
+            position: relative;
+            animation: fadeInBlur 1.4s ease forwards;
+        }
+
+        .typewriter-container {
+            font-size: 1.15rem;
+            font-weight: 300;
+            line-height: 1.8;
+            color: #e0e0e0;
+            text-align: justify;
+            letter-spacing: 0.5px;
+            min-height: 150px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.15rem;
+            background-color: #ff007f;
+            margin-left: 3px;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        /* ==========================================
+           SECCIÓN MULTIMEDIA
+           ========================================== */
+        .media-section {
+            width: 100%;
+            max-width: 850px;
+            margin-bottom: 70px;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            animation: fadeInBlur 1.5s ease forwards;
+        }
+
+        .media-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .media-block h2 {
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffffff;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .media-block h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 1px;
+            background-color: #ff007f;
+        }
+
+        .image-frame {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 4 / 5; 
+            background-color: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(0, 210, 255, 0.15);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 8px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .image-frame:hover {
+            transform: scale(1.02) translateY(-5px);
+            border-color: #ff007f;
+            box-shadow: 0 15px 35px rgba(255, 0, 127, 0.1);
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+        }
+
+        .image-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .image-placeholder span.icon {
+            font-size: 2rem;
+            color: rgba(0, 210, 255, 0.4);
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.1);
+            transition: color 0.3s ease;
+        }
+
+        .image-frame:hover .image-placeholder span.icon {
+            color: #ff007f;
+        }
+
+        .media-caption {
+            max-width: 550px;
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.6;
+            color: #aaaaaa;
+        }
+
+        /* ==========================================
+           SECCIÓN 4: DASHBOARD DE PROMESAS / PÍLDORAS
+           ========================================== */
+        .promises-grid {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+            margin-bottom: 80px;
+            animation: fadeInBlur 1.6s ease forwards;
+        }
+
+        .promise-card {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 2px solid #ff007f; 
+            padding: 25px;
+            border-radius: 4px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .promise-card:hover {
+            background: rgba(255, 0, 127, 0.02);
+            border-color: rgba(255, 0, 127, 0.3);
+            border-left-color: #00d2ff;
+            box-shadow: 0 10px 30px rgba(255, 0, 127, 0.05);
+            transform: translateX(5px);
+        }
+
+        .promise-card h3 {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .promise-card p {
+            font-size: 0.88rem;
+            font-weight: 300;
+            line-height: 1.6;
+            color: #aaaaaa;
+        }
+
+        /* ==========================================
+           SECCIÓN: BOTÓN REINO FINAL (RETORNO DIRECTO)
+           ========================================== */
+        .footer-btn-container {
+            margin-bottom: 60px;
+            animation: fadeInBlur 1.8s ease forwards;
+        }
+
+        .reino-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: transparent;
+            color: #ff007f;
+            border: 2px solid #ff007f;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.1);
+        }
+
+        .reino-btn:hover {
+            background-color: #ff007f;
+            color: #000000;
+            box-shadow: 0 0 25px rgba(255, 0, 127, 0.6);
+            transform: translateY(-3px);
+        }
+
+        /* Animaciones globales */
+        @keyframes fadeInBlur {
+            from { opacity: 0; filter: blur(10px); transform: translateY(15px); }
+            to { opacity: 1; filter: blur(0px); transform: translateY(0); }
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        @media (max-width: 500px) {
+            .time-number { font-size: 1.8rem; }
+            header h1 { font-size: 3rem; }
+            .timer-grid { gap: 8px; }
+            .image-frame { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="Formulario.html" class="exit-btn">← El Reino</a>
+
+    <header>
+        <h1>Barnilandia</h1>
+        <p>Un lugar de mi para ti, un lugar de tu y yo</p>
+    </header>
+
+    <div class="counter-section">
+        <h2>Tiempo desde que cambió mi mundo</h2>
+        <div class="timer-grid">
+            <div class="time-box">
+                <div class="time-number" id="days">00</div>
+                <div class="time-label">Días</div>
+            </div>
+            <div class="time-box">
+                <div class="time-number" id="hours">00</div>
+                <div class="time-label">Horas</div>
+            </div>
+            <div class="time-box">
+                <div class="time-number" id="minutes">00</div>
+                <div class="time-label">Minutos</div>
+            </div>
+            <div class="time-box">
+                <div class="time-number" id="seconds">00</div>
+                <div class="time-label">Segundos</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="letter-section">
+        <div class="typewriter-container">
+            <span id="typewriterText"></span><span class="cursor"></span>
+        </div>
+    </div>
+
+    <div class="media-section">
+        
+        <div class="media-block">
+            <h2>Mi Foto Favorita</h2>
+            <div class="image-frame">
+                <img src="Images/WhatsApp Image 2026-06-05 at 4.23.42 PM.jpeg" alt="Mi niña hermosa">
+            </div>
+            <p class="media-caption">Esta caja está reservada para esa captura en particular donde tu mirada me desarma por completo. La definición exacta de lo hermosa que eres. Tu eres hermosa y considero que esa es la imagen que mejor te representa. PD: Te ves demasiado besable.</p>
+        </div>
+
+        <div class="media-block">
+            <h2>Mi Recuerdo Favorito</h2>
+            <div class="image-frame">
+                <div class="image-placeholder">
+                    <span class="icon">🧸</span>
+                    <p>Incrustar Imagen de un Día Especial</p>
+                </div>
+            </div>
+            <p class="media-caption">Aquel instante donde el tiempo pareció ir más lento. Te sentias tan segura entre mis brazos que lo unico que sabias hacer era acercarte, recuerdo ese momento y ese dia con cada detalle.</p>
+        </div>
+
+        <div class="media-block">
+            <h2>Pequeños Detalles</h2>
+            <div class="image-frame">
+                <div class="image-placeholder">
+                    <span class="icon">🌹</span>
+                    <p>Incrustar Momento Inolvidable</p>
+                </div>
+            </div>
+            <p class="media-caption">Esos momentos cotidianos, risas compartidas o sorpresas espontáneas que hacen que todo lo nuestro tenga una estructura única.</p>
+        </div>
+
+    </div>
+
+    <div class="promises-grid">
+        <div class="promise-card">
+            <h3>Lo que significas</h3>
+            <p>No eres una coincidencia ni un momento pasajero. Eres la persona que complementa mis días, la que me saca sonrisas reales y por quien todo este reino digital cobra sentido, es un lugar hecho para la chica mas hermosa del mundo.</p>
+        </div>
+        <div class="promise-card">
+            <h3>Mi Compromiso</h3>
+            <p>Estar ahí para cuidarte, recordarte lo increíble y hermosa que eres cada día (¡por goleada!), y construir recuerdos que ni el código ni el tiempo puedan borrar jamás. esta pagina puede desaparecer, puedo perder el codigo puede pasar de todo pero nunca me cansare de decirte que eres hermosa.</p>
+        </div>
+        <div class="promise-card">
+            <h3>El Futuro</h3>
+            <p>Esto es solo el inicio de nuestra estructura. Quedan muchas canciones por escuchar, risas compartidas cuando estoy nervioso y un viaje entero por diseñar juntos. Barnilandia fue construido para ti, nos falta mucho por disfrutar y expandir El Reino, Solo es cuestion de tenerte a mi lado ❤️.</p>
+        </div>
+    </div>
+
+    <div class="footer-btn-container">
+        <a href="Formulario.html" class="reino-btn">El Reino</a>
+    </div>
+
+    <script>
+        // ==========================================
+        // LÓGICA DEL CONTADOR
+        // ==========================================
+        const startDate = new Date('2024-11-27T00:00:00');
+
+        function updateCounter() {
+            const now = new Date();
+            const difference = now - startDate;
+
+            const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+            document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
+        }
+
+        updateCounter();
+        setInterval(updateCounter, 1000);
+
+        // ==========================================
+        // LÓGICA DE LA MÁQUINA DE ESCRIBIR
+        // ==========================================
+        const amorTexto = "Me encantas por completo, tu inteligencia , cómo demuestras tu interés y la paz que me das cuando estamos cerca (aunque me mueva demasiado de los nervios, jajaja). Eres mi niña hermosa, mi persona favorita, y este espacio es solo una pequeña muestra de lo inmenso que es lo que siento por ti...Contigo he mejorado en muchas cosas, eres la mujer perfecta para ayudarme a potenciar muchas areas de mi vida, me encantas, Eres muy hermosa y por cada vez que te veo me haces sentir mas desesperado por volver a ver tu cara con la que me dices tanto con esa mirada tan hermosa. Te Quiero Mucho Ednaya.";
+        
+        let index = 0;
+        const speed = 45; 
+        const textElement = document.getElementById('typewriterText');
+
+        function typeWriter() {
+            if (index < amorTexto.length) {
+                textElement.innerHTML += amorTexto.charAt(index);
+                index++;
+                setTimeout(typeWriter, speed);
+            }
+        }
+
+        setTimeout(typeWriter, 1000);
+    </script>
+</body>
+</html>

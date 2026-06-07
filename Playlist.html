@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barnilandia - Nuestra Playlist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 40px 20px 140px 20px;
+            text-align: center;
+            overflow-x: hidden;
+            transition: background 4s ease, box-shadow 4s ease;
+        }
+
+        /* 🏖️ ENTORNO VERANO SIF TI (ENSÉÑAME A BAILAR) */
+        body.eab-tropical-mode {
+            background: linear-gradient(135deg, #ff4e50 0%, #f9d423 30%, #ff007f 60%, #0055ff 100%);
+            background-size: 300% 300%;
+            animation: tropicalFluid 12s infinite alternate ease-in-out;
+            box-shadow: inset 0 0 100px rgba(255, 78, 80, 0.3), inset 0 0 200px rgba(0, 85, 255, 0.2);
+        }
+
+        /* 🌌 ENTORNO CÓSMICO MAXIMALISTA (I WANNA BE YOURS) */
+        body.iwby-cosmic-mode {
+            background: radial-gradient(circle at 30% 20%, #11052c 0%, #020106 50%, #000000 100%),
+                        radial-gradient(circle at 80% 70%, #051c3a 0%, #000000 70%);
+            background-blend-mode: screen;
+            background-size: 200% 200%;
+            animation: nebulaFluids 15s infinite alternate ease-in-out;
+            box-shadow: inset 0 0 100px rgba(0, 212, 255, 0.15), inset 0 0 200px rgba(255, 0, 127, 0.1);
+        }
+
+        /* 🔮 ENTORNO SYNTH-GÓTICO MAXIMALISTA (THE PERFECT GIRL) */
+        body.tpg-synth-mode {
+            background: radial-gradient(circle at 50% 30%, #1a022b 0%, #05000a 60%, #000000 100%),
+                        radial-gradient(circle at 20% 80%, #0a0015 0%, #000000 80%);
+            background-blend-mode: color-dodge;
+            background-size: 200% 200%;
+            animation: nebulaFluids 12s infinite alternate ease-in-out;
+            box-shadow: inset 0 0 120px rgba(186, 0, 255, 0.2), inset 0 0 250px rgba(0, 0, 0, 0.9);
+        }
+
+        /* 🌸 NUEVO ENTORNO DREAMY-LO FI / PSICODÉLICO (LO QUE SIENTO) */
+        body.cuco-dreamy-mode {
+            background: radial-gradient(circle at 20% 30%, #2d0a3d 0%, #14001a 40%, #000000 100%),
+                        linear-gradient(45deg, #f72585 0%, #b5179e 30%, #7209b7 60%, #3a0ca3 100%);
+            background-blend-mode: overlay, normal;
+            background-size: 200% 200%, 150% 150%;
+            animation: cucoKaleidoscope 14s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: inset 0 0 120px rgba(247, 37, 133, 0.25), inset 0 0 200px rgba(114, 9, 183, 0.3);
+        }
+
+        /* 🌆 CLASES DE TRANSICIÓN PREDICTIVA DE COLORES */
+        body.transition-to-tpg {
+            background: radial-gradient(circle at 50% 50%, #150221 0%, #000000 80%);
+            box-shadow: inset 0 0 100px rgba(186, 0, 255, 0.15);
+        }
+
+        body.transition-to-iwby {
+            background: radial-gradient(circle at 50% 50%, #0a0424 0%, #010c1c 60%, #000000 100%);
+            box-shadow: inset 0 0 120px rgba(0, 212, 255, 0.2);
+        }
+
+        body.transition-to-eab {
+            background: linear-gradient(135deg, #440a20 0%, #000000 100%);
+            box-shadow: inset 0 0 90px rgba(255, 78, 80, 0.2);
+        }
+
+        /* 🌀 NUEVA TRANSICIÓN HACIA CUCO (desde I Wanna Be Yours) */
+        body.transition-to-cuco {
+            background: radial-gradient(circle at 60% 40%, #3a0ca3 0%, #1a0033 60%, #000000 100%);
+            box-shadow: inset 0 0 100px rgba(247, 37, 133, 0.3), inset 0 0 180px rgba(58, 12, 163, 0.5);
+            animation: shadowPlayTransition 3s infinite alternate;
+        }
+
+        @keyframes tropicalFluid {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes nebulaFluids {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 100%; }
+        }
+
+        @keyframes cucoKaleidoscope {
+            0% { background-position: 0% 30%, 0% 0%; }
+            50% { background-position: 100% 70%, 100% 100%; }
+            100% { background-position: 0% 30%, 0% 0%; }
+        }
+
+        @keyframes shadowPlayTransition {
+            0% { box-shadow: inset 0 0 100px rgba(247, 37, 133, 0.4), 0 0 50px rgba(114, 9, 183, 0.3); }
+            100% { box-shadow: inset 0 0 120px rgba(58, 12, 163, 0.6), 0 0 70px rgba(247, 37, 133, 0.4); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            transition: transform 2s ease, opacity 1.5s ease, filter 1.5s ease;
+        }
+
+        .container.cinematic-fade {
+            opacity: 0;
+            filter: blur(15px);
+            transform: scale(0.92);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: #ff007f;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 0, 127, 0.4);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #0055ff;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .songs-title {
+            font-size: 1.8rem;
+            font-weight: 200;
+            margin-bottom: 30px;
+            color: #ffffff;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .songs-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .song-card {
+            background: rgba(8, 8, 8, 0.8);
+            border: 1px solid rgba(255, 0, 127, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .song-card:hover {
+            border-color: #ff007f;
+            box-shadow: 0 5px 20px rgba(255, 0, 127, 0.2);
+            transform: translateX(5px);
+        }
+
+        .song-card.active-card {
+            border-color: #00d2ff;
+            background: rgba(0, 85, 255, 0.05);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+        }
+
+        .song-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            color: #ff007f;
+            transition: all 0.3s ease;
+        }
+
+        .song-card:hover .card-icon {
+            background: linear-gradient(135deg, #0055ff, #ff007f);
+            color: white;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.4);
+        }
+
+        .song-card.active-card .card-icon {
+            background: linear-gradient(135deg, #ff007f, #00d2ff);
+            color: white;
+            animation: pulseCard 1.5s infinite alternate;
+        }
+
+        .song-details { flex-grow: 1; }
+        .song-details .title { font-size: 1.2rem; font-weight: 600; color: #ffffff; margin-bottom: 4px; }
+        .song-details .artist { font-size: 0.9rem; color: #00d2ff; font-weight: 300; margin-bottom: 8px; }
+        .song-details .dedication { font-size: 0.85rem; color: #aaaaaa; font-style: italic; line-height: 1.4; }
+
+        .back-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            border: 2px solid #0055ff;
+            color: #00d2ff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            background: transparent;
+            margin-top: 20px;
+        }
+
+        .back-btn:hover {
+            background-color: #0055ff;
+            color: #000000;
+            border-color: #00d2ff;
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.5);
+        }
+
+        /* REPRODUCTOR FIJO INFERIOR */
+        .player-bar {
+            position: fixed;
+            bottom: -150px;
+            left: 0;
+            width: 100%;
+            background: rgba(4, 4, 4, 0.93);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(255, 0, 127, 0.3);
+            padding: 15px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 9999;
+        }
+
+        .player-bar.show { bottom: 0; }
+
+        .player-bar.eab-player-glow {
+            border-top-color: #ff007f;
+            box-shadow: 0 -15px 40px rgba(255, 0, 127, 0.45), 0 0 20px rgba(249, 212, 35, 0.3);
+            background: rgba(20, 5, 15, 0.96);
+        }
+        .player-bar.iwby-player-glow {
+            border-top-color: #00d2ff;
+            box-shadow: 0 -15px 40px rgba(0, 210, 255, 0.35), 0 0 20px rgba(255, 0, 127, 0.2);
+            background: rgba(6, 3, 15, 0.96);
+        }
+        .player-bar.tpg-player-glow {
+            border-top-color: #ba00ff;
+            box-shadow: 0 -15px 40px rgba(186, 0, 255, 0.35), 0 0 25px rgba(18, 0, 30, 0.8);
+            background: rgba(10, 2, 18, 0.96);
+        }
+        .player-bar.cuco-player-glow {
+            border-top-color: #f72585;
+            box-shadow: 0 -15px 40px rgba(247, 37, 133, 0.45), 0 0 25px rgba(114, 9, 183, 0.4);
+            background: rgba(18, 5, 25, 0.96);
+        }
+        .player-bar.glow-transit-tpg { border-top-color: #ba00ff; box-shadow: 0 -15px 40px rgba(186, 0, 255, 0.5); }
+        .player-bar.glow-transit-iwby { border-top-color: #00d2ff; box-shadow: 0 -15px 40px rgba(0, 212, 255, 0.5); }
+        .player-bar.glow-transit-eab { border-top-color: #ff4e50; box-shadow: 0 -15px 40px rgba(255, 78, 80, 0.6); }
+        .player-bar.glow-transit-cuco {
+            border-top-color: #b5179e;
+            box-shadow: 0 -15px 40px rgba(181, 23, 158, 0.7), 0 0 30px rgba(247, 37, 133, 0.5);
+        }
+
+        .player-info { text-align: center; }
+        .player-info .player-title { font-size: 1.1rem; font-weight: 600; color: #ffffff; }
+        .player-info .player-artist { font-size: 0.85rem; color: #00d2ff; }
+
+        .player-controls { display: flex; align-items: center; gap: 25px; }
+        .control-btn { background: none; border: none; color: #ffffff; font-size: 1.3rem; cursor: pointer; transition: all 0.2s ease; }
+        .control-btn:hover { color: #00d2ff; transform: scale(1.1); }
+
+        .master-play-btn {
+            width: 45px;
+            height: 45px;
+            background: #ff007f;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.5);
+        }
+
+        .master-play-btn:hover {
+            background: #ffffff;
+            color: #000000;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+            transform: scale(1.05);
+        }
+
+        .progress-container { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 600px; font-size: 0.8rem; color: #888888; }
+        .progress-bar { flex-grow: 1; -webkit-appearance: none; appearance: none; height: 5px; border-radius: 5px; background: rgba(255, 255, 255, 0.1); outline: none; cursor: pointer; transition: background 0.3s; }
+
+        .progress-bar::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #00d2ff; box-shadow: 0 0 8px #00d2ff; cursor: pointer;
+        }
+
+        .player-bar.cuco-player-glow .progress-bar::-webkit-slider-thumb {
+            background: #f72585;
+            box-shadow: 0 0 12px #f72585, 0 0 20px rgba(247, 37, 133, 0.6);
+        }
+
+        .visual-effects-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 8000;
+            overflow: hidden;
+            display: none;
+        }
+
+        .star-snow {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        @keyframes starFallVertical {
+            0% { transform: translateY(-40px); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(105vh); opacity: 0; }
+        }
+
+        .glitter-sparkle {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.1; transform: scale(0.8); }
+            100% { opacity: 0.8; transform: scale(1.3); }
+        }
+
+        .floating-petal {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #f72585 0%, #7209b7 80%);
+            border-radius: 50% 0 50% 0;
+            animation: petalDrift 7s infinite linear;
+            opacity: 0;
+            box-shadow: 0 0 12px #f72585;
+        }
+
+        @keyframes petalDrift {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translate(calc(100vw * (random - 0.5)), 110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .bubble-blur {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: rgba(247, 37, 133, 0.2);
+            border-radius: 50%;
+            filter: blur(20px);
+            animation: bubbleFloat 9s infinite ease-in-out;
+        }
+
+        @keyframes bubbleFloat {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+        }
+
+        .shooting-star-cuco {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 14px #f72585, 0 0 30px #b5179e;
+            animation: shootAcross 2s forwards ease-out;
+        }
+
+        @keyframes shootAcross {
+            0% { transform: translate(0, 0); opacity: 1; }
+            100% { transform: translate(300px, -250px); opacity: 0; }
+        }
+
+        /* TEATRO DE TEXTO FLOTANTE */
+        .intro-theater {
+            position: fixed;
+            top: 48%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%; max-width: 750px;
+            z-index: 9000; pointer-events: none;
+            text-align: center;
+        }
+
+        .intro-block {
+            font-size: 2.2rem;
+            font-weight: 200;
+            line-height: 1.7;
+            color: #ffffff;
+            opacity: 0;
+            transform: scale(0.92) translateY(20px);
+            transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: none;
+            letter-spacing: 1px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.4), 0 0 10px rgba(0, 212, 255, 0.2);
+        }
+
+        .intro-block.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .intro-block .highlight-title {
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: #00d2ff;
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 35px rgba(0, 212, 255, 0.8), 0 0 15px rgba(255, 0, 127, 0.5);
+            animation: textGlowPulse 3s infinite alternate;
+        }
+
+        .intro-block .highlight-title.tpg-title-color {
+            color: #ba00ff;
+            text-shadow: 0 0 35px rgba(186, 0, 255, 0.8), 0 0 15px rgba(0, 212, 255, 0.5);
+        }
+
+        .intro-block .highlight-title.eab-title-color {
+            color: #fffb00;
+            text-shadow: 0 0 35px rgba(255, 251, 0, 0.9), 0 0 15px rgba(255, 0, 127, 0.7);
+        }
+
+        .intro-block .highlight-title.cuco-title-color {
+            color: #f72585;
+            text-shadow: 0 0 35px rgba(247, 37, 133, 0.9), 0 0 20px rgba(114, 9, 183, 0.7);
+            animation: cucoTitlePulse 2.5s infinite alternate;
+        }
+
+        @keyframes textGlowPulse {
+            0% { filter: drop-shadow(0 0 10px rgba(0,212,255,0.4)); }
+            100% { filter: drop-shadow(0 0 25px rgba(255,0,127,0.7)); }
+        }
+
+        @keyframes cucoTitlePulse {
+            0% { filter: drop-shadow(0 0 8px #f72585); text-shadow: 0 0 25px #b5179e; }
+            100% { filter: drop-shadow(0 0 20px #7209b7); text-shadow: 0 0 45px #f72585; }
+        }
+
+        .intro-block .curiosity-text {
+            font-size: 1.3rem;
+            color: #dddddd;
+            font-style: italic;
+            margin-top: 15px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .gif-overlay {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: rgba(0, 0, 0, 0.95);
+            border: 2px solid #ff007f;
+            box-shadow: 0 0 35px rgba(255, 0, 127, 0.8);
+            padding: 15px; border-radius: 20px;
+            z-index: 10000; display: none; opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .gif-overlay.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        .gif-overlay #gifContainer { width: 280px; margin: 0 auto; display: block; }
+
+        @keyframes pulseCard {
+            from { transform: scale(1); box-shadow: 0 0 10px rgba(0, 210, 255, 0.4); }
+            to { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 0, 127, 0.6); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 3.8rem; }
+            .intro-block { font-size: 1.4rem; }
+            .intro-block .highlight-title { font-size: 2.2rem; }
+            .song-info { flex-direction: column; text-align: center; gap: 12px; }
+            .player-bar { padding: 15px 15px; }
+        }
+    </style>
+</head>
+<body onclick="screenClicked()">
+
+    <div class="visual-effects-layer" id="effectsLayer"></div>
+
+    <div class="intro-theater">
+        <div class="intro-block" id="eabAct1">"El Reino se tiñe de playa, sol y atardeceres... Una melodía hecha para brillar contigo bajo el cielo del Caribe."</div>
+        <div class="intro-block" id="eabAct2"><div class="highlight-title eab-title-color">Enséñame a Bailar</div><p class="artist-tag" style="color: #fffb00; margin-bottom: 8px; font-weight: 600; letter-spacing: 2px;">BAD BUNNY</p><p class="curiosity-text">Esta pista pertenece a "Un Verano Sin Ti" (2022), el álbum que definió una era de nostalgia playera. Bad Bunny mezcló el mambo dominicano con sintetizadores indie para crear un espacio perfecto de baile y romance eterno.</p></div>
+        <div class="intro-block" id="eabMid1"><p style="font-size: 3.2rem; font-family: 'Great Vibes', cursive; color: #fffb00; text-shadow: 0 0 30px rgba(255, 251, 0, 0.9); letter-spacing: 2px;">"Enséñame a Bailar mami yo no sé"</p></div>
+        <div class="intro-block" id="eabTeaser"><p style="font-size: 1.5rem; font-weight: 200; letter-spacing: 2px; color: #ff007f; margin-bottom: 15px;">El ritmo tropical se desvanece...</p><p style="font-size: 2.1rem; font-weight: 300; line-height: 1.5;">El Reino abre las puertas a una atmósfera lúgubre, elegante y misteriosa.</p><p style="font-size: 2.9rem; font-weight: 600; color: #ba00ff; text-shadow: 0 0 30px rgba(186, 0, 255, 0.8); margin-top: 15px;">Prepárate para conocer a "The Perfect Girl"...</p></div>
+        <!-- 🆕 Mensaje beso en 1:40 -->
+        <div class="intro-block" id="eabKissMessage"><p style="font-size: 2.8rem; font-weight: 600; color: #fffb00; text-shadow: 0 0 30px rgba(255, 251, 0, 0.9), 0 0 15px rgba(255, 0, 127, 0.6); letter-spacing: 2px;">"Si tu te tardas te Beso Primero"</p></div>
+
+        <div class="intro-block" id="tpgAct1">"El Reino te advierte... la atmósfera se torna oscura, pero es para contemplar la perfección pura."</div>
+        <div class="intro-block" id="tpgAct2"><div class="highlight-title tpg-title-color">The Perfect Girl</div><p class="artist-tag" style="color: #ba00ff; margin-bottom: 8px; font-weight: 600; letter-spacing: 2px;">MAREUX</p><p class="curiosity-text">¿Sabías que esta pieza es un cover oscuro de la legendaria banda de rock gótico The Cure lanzada en 1987? Mareux tomó esa melodía post-punk y la transformó en una joya lúgubre llena de misterio.</p></div>
+        <div class="intro-block" id="tpgAct3"><p style="font-weight: 300; letter-spacing: 2px;">Prepárate para lo que viene...</p><p style="font-size: 1.5rem; color: #ba00ff; margin-top: 20px; font-style: italic; text-shadow: 0 0 15px rgba(186,0,255,0.4);">Esta melodía es tan hermosa como tú... o quizás tú lo eres aún más.</p></div>
+        <div class="intro-block" id="tpgMid1"><p style="font-size: 1.9rem; font-weight: 300; line-height: 1.6;">"La melodía es una obra de arte... pero palidece al intentar imitar tu existencia."</p></div>
+        <div class="intro-block" id="tpgMid2"><p style="font-size: 2.2rem; font-weight: 400; color: #ba00ff; text-shadow: 0 0 20px rgba(186,0,255,0.6);">"Hay acordes perfectos en esta pieza, pero ninguno logra igualar la perfección de tu sonrisa."</p></div>
+        <div class="intro-block" id="tpgMid3"><p style="font-size: 1.8rem; font-weight: 200; font-style: italic; color: #ffffff;">"El compositor buscaba plasmar a la chica perfecta... sin saber que el Reino ya te tenía a ti."</p></div>
+        <div class="intro-block" id="tpgTeaser"><p style="font-size: 1.5rem; font-weight: 200; letter-spacing: 2px; color: #aaaaaa; margin-bottom: 15px;">La oscuridad se disipa... pero tu viaje por el Reino no termina aquí.</p><p style="font-size: 2.1rem; font-weight: 400; line-height: 1.5;">Prepárate para ascender al cosmos, porque el espacio entero grita:</p><p style="font-size: 3.2rem; font-weight: 600; color: #00d2ff; text-shadow: 0 0 30px rgba(0, 210, 255, 0.8); margin-top: 15px; letter-spacing: 3px;">I Wanna Be Yours...</p></div>
+
+        <div class="intro-block" id="iwbyAct1">"El Reino hecho para ti, considera que necesitas escuchar esta pieza"</div>
+        <div class="intro-block" id="iwbyAct2"><div class="highlight-title">I Wanna Be Yours</div><p class="artist-tag" style="color: #ff007f; margin-bottom: 8px; font-weight: 600; letter-spacing: 2px;">ARCTIC MONKEYS</p><p class="curiosity-text">¿Sabías que esta canción toma su letra de un icónico poema punk de John Cooper Clarke escrito en 1982? Alex Turner tomó esos versos y los convirtió en una atmósfera de devoción absoluta en el espacio profundo.</p></div>
+        <div class="intro-block" id="iwbyAct3"><p style="font-weight: 300; letter-spacing: 2px;">Ahora, cierra los ojos o contempla el cosmos de Barnilandia...</p><p style="font-size: 1.5rem; color: #00d2ff; margin-top: 20px; font-style: italic; text-shadow: 0 0 15px rgba(0,212,255,0.4);">Deja que las estrellas te envuelvan y disfruta de este viaje hecho exclusivamente para tu alma.</p></div>
+        <div class="intro-block" id="iwbyAct4"><p style="font-size: 2.4rem; font-weight: 600; color: #00d2ff; text-shadow: 0 0 30px rgba(0, 210, 255, 0.8);">"Así de mágico se siente estar contigo"</p></div>
+
+        <div class="intro-block" id="iwbyGuitarSolo1"><p style="font-size: 2.5rem; font-weight: 600; color: #00d2ff; text-shadow: 0 0 35px rgba(0, 210, 255, 0.9); line-height: 1.5;">"Escucha cómo llora la guitarra en el vacío..."</p><p style="font-size: 1.4rem; font-weight: 300; color: #dddddd; margin-top: 10px; font-style: italic;">Cada nota de este solo viaja por el cosmos reflejando lo infinito de lo que siento por ti.</p></div>
+        <div class="intro-block" id="iwbyGuitarSolo2"><p style="font-size: 2.2rem; font-weight: 300; line-height: 1.6; color: #ffffff;">"Ni la melodía cósmica más perfecta e imponente de esta guitarra..."</p><p style="font-size: 2.8rem; font-weight: 600; color: #ff007f; text-shadow: 0 0 30px rgba(255, 0, 127, 0.8); margin-top: 12px; font-family: 'Great Vibes', cursive;">Logra igualar la obra de arte que eres tú.</p></div>
+
+        <div class="intro-block" id="iwbyAct5"><p style="font-size: 4rem; font-family: 'Great Vibes', cursive; color: #ff007f; text-shadow: 0 0 25px rgba(255, 0, 127, 0.7); letter-spacing: 2px;">Por eso te amo</p></div>
+
+        <div class="intro-block" id="iwbyToCuco1"><p style="font-size: 2.1rem; font-weight: 300; color: #f72585; text-shadow: 0 0 25px rgba(247, 37, 133, 0.8), 0 0 50px rgba(114, 9, 183, 0.6);">El cosmos se diluye en un atardecer violeta...</p></div>
+        <div class="intro-block" id="iwbyToCuco2"><p style="font-size: 2.5rem; font-weight: 400; color: #b5179e; text-shadow: 0 0 30px #7209b3, 0 0 60px rgba(247, 37, 133, 0.7); letter-spacing: 2px;">Lo que siento es un jardín de neón flotando en el alma.</p></div>
+
+        <div class="intro-block" id="cucoAct1">"El Reino respira lento... sintetizadores y voces susurradas tejen una caricia para tus oídos."</div>
+        <div class="intro-block" id="cucoAct2"><div class="highlight-title cuco-title-color">Lo Que Siento</div><p class="artist-tag" style="color: #f72585; margin-bottom: 8px; font-weight: 600; letter-spacing: 2px;">CUCO</p><p class="curiosity-text">Cuco, el chicano dream-pop de Hawthorne, grabó esto en su habitación con un toque psicodélico que evoca amor en espiral. Perfecta para flotar juntos en Barnilandia.</p></div>
+        <div class="intro-block" id="cucoBilingue"><p style="font-size: 2.4rem; font-weight: 400; color: #f72585; text-shadow: 0 0 30px #b5179e, 0 0 60px rgba(247, 37, 133, 0.5); letter-spacing: 2px;">Porque esta canción cruza idiomas...</p><p style="font-size: 3.5rem; font-weight: 600; font-family: 'Great Vibes', cursive; color: #fffb00; text-shadow: 0 0 40px #f72585; margin-top: 10px;">Te Amo / I Love You</p></div>
+        <div class="intro-block" id="cucoMid1"><p style="font-size: 2rem; font-weight: 300; color: #b5179e; text-shadow: 0 0 20px #7209b7;">"Cada acorde es un pétalo que cae en cámara lenta..."</p></div>
+        <div class="intro-block" id="cucoMid2"><p style="font-size: 2.2rem; font-weight: 400; color: #f72585; text-shadow: 0 0 25px #3a0ca3;">"Sintiendo el paraíso en un loop de guitarra y tu nombre."</p></div>
+        <div class="intro-block" id="cucoOutro"><p style="font-size: 2rem; font-weight: 200; font-style: italic; color: #ffffff; text-shadow: 0 0 20px #f72585;">Flotamos juntos en Barnilandia... no hay nada más que esto.</p></div>
+    </div>
+
+    <div class="gif-overlay" id="gifPopUp">
+        <div id="gifContainer"></div>
+    </div>
+
+    <div class="container" id="mainContainer">
+        <h1>El Sonido de Barnilandia</h1>
+        <p class="subtitle">En Barnilandia la música es clave, por eso incluimos canciones exclusivamente para esta chica.</p>
+
+        <h2 class="songs-title">Canciones que el Reino incluyó para tu viaje</h2>
+
+        <div class="songs-grid">
+            <div class="song-card" onclick="selectSong(0, event)"><div class="song-info"><div class="card-icon" id="icon-0">▶</div><div class="song-details"><p class="title">Enséñame a Bailar</p><p class="artist">Bad Bunny</p><p class="dedication">Esta es de las primeras canciones que te dediqué y para mí sigue siendo la más especial. En esos tiempos me empezaste a gustar y descubrí que podías darle brillo a mis días.</p></div></div></div>
+            <div class="song-card" onclick="selectSong(1, event)"><div class="song-info"><div class="card-icon" id="icon-1">▶</div><div class="song-details"><p class="title">The Perfect Girl</p><p class="artist">Mareux</p><p class="dedication">Hay muchas ocasiones donde la gente dice que la melodía habla mejor que la letra; pues de esta canción te dedico ambas, es tan hermosa como tú, o quizás tú lo eres más.</p></div></div></div>
+            <div class="song-card" onclick="selectSong(2, event)"><div class="song-info"><div class="card-icon" id="icon-2">▶</div><div class="song-details"><p class="title">I Wanna Be Yours</p><p class="artist">Arctic Monkeys</p><p class="dedication">Arctic Monkeys fue una de las cosas que nos hizo conectar tan rápido. Una de mis canciones favoritas ya me recuerda a ti desde hace mucho.</p></div></div></div>
+            <div class="song-card" onclick="selectSong(3, event)"><div class="song-info"><div class="card-icon" id="icon-3">▶</div><div class="song-details"><p class="title">Lo Que Siento</p><p class="artist">Cuco</p><p class="dedication">Te dije que me gusta mucho la musica, pues esta es una de las primeras canciones que me llevo a ese punto. Significa muchisimo para mi, Disfruta..</p></div></div></div>
+            <div class="song-card" onclick="selectSong(4, event)"><div class="song-info"><div class="card-icon" id="icon-4">▶</div><div class="song-details"><p class="title">Título de la Canción 5</p><p class="artist">Artista 5</p><p class="dedication">Escribe aquí tu dedicatoria personalizada para la quinta canción.</p></div></div></div>
+        </div>
+
+        <p style="margin-top: 30px; font-size: 1.1rem; font-weight: 300; color: #aaaaaa; font-style: italic;">Hay muchas canciones, pero estas son las que son más especiales en el reino; solo quédate en Barnilandia y se irá modificando la lista.</p>
+
+        <a href="Formulario.html" class="back-btn">Regresar al Reino</a>
+    </div>
+
+    <div class="player-bar" id="playerBar" onclick="event.stopPropagation()">
+        <div class="player-info">
+            <p class="player-title" id="pTitle">Título de Canción</p>
+            <p class="player-artist" id="pArtist">Artista</p>
+        </div>
+
+        <div class="player-controls">
+            <button class="control-btn" onclick="prevSong()">⏮</button>
+            <button class="control-btn master-play-btn" id="masterPlayBtn" onclick="togglePlay()">▶</button>
+            <button class="control-btn" onclick="nextSong()">⏭</button>
+        </div>
+
+        <div class="progress-container">
+            <span id="currentTime">0:00</span>
+            <input type="range" class="progress-bar" id="progressBar" value="0" min="0" max="100" oninput="seekAudio()">
+            <span id="totalDuration">0:00</span>
+        </div>
+    </div>
+
+    <script>
+        const playlist = [
+            { title: "Enséñame a Bailar", artist: "Bad Bunny", src: "Music/ensename-a-bailar.mp3.mp3" },
+            { title: "The Perfect Girl", artist: "Mareux", src: "Music/The-Perfect-Girl.mp3.mp3" },
+            { title: "I Wanna Be Yours", artist: "Arctic Monkeys", src: "Music/I Wanna Be Yours.mp3.mp3" },
+            { title: "Lo Que Siento", artist: "Cuco", src: "Music/CUCO - Lo Que Siento.mp3.mp3" },
+            { title: "Título de la Canción 5", artist: "Artista 5", src: "Music/ruta-cancion-5.mp3" }
+        ];
+
+        let currentTrackIndex = 0;
+        const globalAudio = new Audio();
+
+        const playerBar = document.getElementById('playerBar');
+        const pTitle = document.getElementById('pTitle');
+        const pArtist = document.getElementById('pArtist');
+        const masterPlayBtn = document.getElementById('masterPlayBtn');
+        const progressBar = document.getElementById('progressBar');
+        const currentTimeLabel = document.getElementById('currentTime');
+        const totalDurationLabel = document.getElementById('totalDuration');
+        const songCards = document.querySelectorAll('.song-card');
+        const gifPopUp = document.getElementById('gifPopUp');
+        const gifContainer = document.getElementById('gifContainer');
+        const mainContainer = document.getElementById('mainContainer');
+        const effectsLayer = document.getElementById('effectsLayer');
+
+        const eabTexts = [
+            document.getElementById('eabAct1'),
+            document.getElementById('eabAct2'),
+            document.getElementById('eabMid1'),
+            document.getElementById('eabTeaser'),
+            document.getElementById('eabKissMessage')  // nuevo índice 4
+        ];
+        const tpgTexts = [
+            document.getElementById('tpgAct1'), document.getElementById('tpgAct2'), document.getElementById('tpgAct3'),
+            document.getElementById('tpgMid1'), document.getElementById('tpgMid2'), document.getElementById('tpgMid3'),
+            document.getElementById('tpgTeaser')
+        ];
+        const iwbyTexts = [
+            document.getElementById('iwbyAct1'), document.getElementById('iwbyAct2'), document.getElementById('iwbyAct3'),
+            document.getElementById('iwbyAct4'), document.getElementById('iwbyGuitarSolo1'), document.getElementById('iwbyGuitarSolo2'),
+            document.getElementById('iwbyAct5'), document.getElementById('iwbyToCuco1'), document.getElementById('iwbyToCuco2')
+        ];
+        const cucoTexts = [
+            document.getElementById('cucoAct1'), document.getElementById('cucoAct2'), document.getElementById('cucoBilingue'),
+            document.getElementById('cucoMid1'), document.getElementById('cucoMid2'), document.getElementById('cucoOutro')
+        ];
+
+        let triggers = { sec8: false, sec33: false, textActs: false, snowActive: false, cucoAnimations: false };
+        let snowIntervalId = null;
+        let cucoAnimIntervalId = null;
+
+        function selectSong(index, event) {
+            if (event) event.stopPropagation();
+            if (index < 0 || index >= playlist.length) return;
+
+            if (currentTrackIndex === index && globalAudio.src !== "") {
+                togglePlay();
+                return;
+            }
+
+            resetCinematics();
+            currentTrackIndex = index;
+            const track = playlist[currentTrackIndex];
+
+            pTitle.innerText = track.title;
+            pArtist.innerText = track.artist;
+            globalAudio.src = track.src;
+            globalAudio.load();
+
+            playerBar.classList.add('show');
+
+            if (index === 0) {
+                document.body.classList.add('eab-tropical-mode');
+                mainContainer.classList.add('cinematic-fade');
+                playerBar.classList.remove('show');
+                effectsLayer.style.display = "block";
+                generateStaticGlitter("eab");
+                showTenorPopUp("8377674878943593503", "I Love You Sticker");
+            } else if (index === 1) {
+                document.body.classList.add('tpg-synth-mode');
+                mainContainer.classList.add('cinematic-fade');
+                playerBar.classList.remove('show');
+                effectsLayer.style.display = "block";
+                generateStaticGlitter("tpg");
+            } else if (index === 2) {
+                document.body.classList.add('iwby-cosmic-mode');
+                mainContainer.classList.add('cinematic-fade');
+                playerBar.classList.remove('show');
+                effectsLayer.style.display = "block";
+                generateStaticGlitter("iwby");
+            } else if (index === 3) {
+                document.body.classList.add('cuco-dreamy-mode');
+                mainContainer.classList.add('cinematic-fade');
+                playerBar.classList.remove('show');
+                effectsLayer.style.display = "block";
+                generateStaticGlitter("cuco");
+            }
+
+            globalAudio.play().then(() => {
+                masterPlayBtn.innerText = "⏸";
+                updateActiveCardVisuals();
+            }).catch(err => console.log("Audio Error:", err));
+        }
+
+        function togglePlay() {
+            if (globalAudio.src === "") return;
+
+            if (globalAudio.paused) {
+                globalAudio.play();
+                masterPlayBtn.innerText = "⏸";
+                if (currentTrackIndex <= 3) {
+                    mainContainer.classList.add('cinematic-fade');
+                    playerBar.classList.remove('show');
+                }
+                if (currentTrackIndex === 0) document.body.classList.add('eab-tropical-mode');
+                if (currentTrackIndex === 1) document.body.classList.add('tpg-synth-mode');
+                if (currentTrackIndex === 2) document.body.classList.add('iwby-cosmic-mode');
+                if (currentTrackIndex === 3) document.body.classList.add('cuco-dreamy-mode');
+            } else {
+                globalAudio.pause();
+                masterPlayBtn.innerText = "▶";
+                mainContainer.classList.remove('cinematic-fade');
+                playerBar.classList.add('show');
+                document.querySelectorAll('.star-snow').forEach(s => s.style.animationPlayState = 'paused');
+                if (snowIntervalId) { clearInterval(snowIntervalId); snowIntervalId = null; }
+                if (cucoAnimIntervalId) { clearInterval(cucoAnimIntervalId); cucoAnimIntervalId = null; }
+            }
+            updateActiveCardVisuals();
+        }
+
+        function screenClicked() {
+            if ((currentTrackIndex <= 3) && !globalAudio.paused) {
+                playerBar.classList.toggle('show');
+            }
+        }
+
+        function nextSong() {
+            let nextIndex = currentTrackIndex + 1;
+            if (nextIndex >= playlist.length) nextIndex = 0;
+            selectSong(nextIndex);
+        }
+
+        function prevSong() {
+            let prevIndex = currentTrackIndex - 1;
+            if (prevIndex < 0) prevIndex = playlist.length - 1;
+            selectSong(prevIndex);
+        }
+
+        function seekAudio() {
+            if (globalAudio.src === "" || isNaN(globalAudio.duration)) return;
+            const seekTo = globalAudio.duration * (progressBar.value / 100);
+            globalAudio.currentTime = seekTo;
+
+            if (currentTrackIndex <= 3) {
+                hideAllIntroBlocks();
+                document.body.classList.remove('transition-to-tpg', 'transition-to-iwby', 'transition-to-eab', 'transition-to-cuco');
+                playerBar.classList.remove('glow-transit-tpg', 'glow-transit-iwby', 'glow-transit-eab', 'glow-transit-cuco');
+
+                if (seekTo < 8) triggers.sec8 = false;
+                if (seekTo < 33) triggers.sec33 = false;
+                if (seekTo < 20) {
+                    triggers.snowActive = false;
+                    document.querySelectorAll('.star-snow').forEach(s => s.remove());
+                    if (snowIntervalId) { clearInterval(snowIntervalId); snowIntervalId = null; }
+                }
+            }
+        }
+
+        globalAudio.addEventListener('timeupdate', () => {
+            if (isNaN(globalAudio.duration)) return;
+            const currentSec = globalAudio.currentTime;
+            const totalDuration = globalAudio.duration;
+            const remainingSec = totalDuration - currentSec;
+
+            progressBar.value = (currentSec / totalDuration) * 100;
+            currentTimeLabel.innerText = formatTime(currentSec);
+            totalDurationLabel.innerText = formatTime(totalDuration);
+
+            if ((currentTrackIndex <= 3) && !globalAudio.paused) {
+                if (!mainContainer.classList.contains('cinematic-fade')) {
+                    mainContainer.classList.add('cinematic-fade');
+                }
+
+                document.querySelectorAll('.star-snow').forEach(s => s.style.animationPlayState = 'running');
+                manageIntroTextsAndEsthetics(currentSec, remainingSec);
+
+                if (currentSec >= 8 && !triggers.sec8) {
+                    triggers.sec8 = true;
+                    if (currentTrackIndex === 0) playerBar.classList.add('eab-player-glow');
+                    if (currentTrackIndex === 1) playerBar.classList.add('tpg-player-glow');
+                    if (currentTrackIndex === 2) playerBar.classList.add('iwby-player-glow');
+                    if (currentTrackIndex === 3) playerBar.classList.add('cuco-player-glow');
+                }
+
+                if (currentSec >= 1 && !triggers.snowActive && currentTrackIndex <= 3) {
+                    triggers.snowActive = true;
+                    startStarSnowfall();
+                }
+
+                if (currentTrackIndex === 3 && currentSec >= 20 && !triggers.cucoAnimations) {
+                    triggers.cucoAnimations = true;
+                    startCucoAnimations();
+                }
+
+                if (currentTrackIndex === 2 && currentSec >= 33 && !triggers.sec33 && currentSec < 38) {
+                    triggers.sec33 = true;
+                    showTenorPopUp("9657130744183895281", "Optummm Love");
+                }
+            }
+        });
+
+        function manageIntroTextsAndEsthetics(seconds, remaining) {
+            // --- CANCIÓN 0: ENSÉÑAME A BAILAR ---
+            if (currentTrackIndex === 0) {
+                if (seconds >= 0.5 && seconds < 6.5) showIntroBlock(eabTexts[0]);
+                else if (seconds >= 6.5 && seconds < 7) hideIntroBlock(eabTexts[0]);
+                else if (seconds >= 7 && seconds < 15.5) showIntroBlock(eabTexts[1]);
+                else if (seconds >= 15.5 && seconds < 54.0) hideIntroBlock(eabTexts[1]);
+                else if (seconds >= 54.0 && seconds < 61.0) {
+                    showIntroBlock(eabTexts[2]);
+                }
+                else if (seconds >= 61.0 && remaining > 15.0) {
+                    hideIntroBlock(eabTexts[2]);
+                }
+                else if (remaining <= 15.0 && remaining > 2.0) {
+                    hideIntroBlock(eabTexts[2]);
+                    showIntroBlock(eabTexts[3]);
+                    document.body.className = "transition-to-tpg"; playerBar.className = "player-bar show glow-transit-tpg";
+                } else if (remaining <= 2.0) { hideIntroBlock(eabTexts[3]); }
+
+                // 🆕 Mensaje "Si tu te tardas te Beso Primero" en minuto 1:40 (100s) durante 3s
+                if (seconds >= 100 && seconds < 103) {
+                    showIntroBlock(eabTexts[4]);
+                } else {
+                    hideIntroBlock(eabTexts[4]);
+                }
+            }
+
+            // --- CANCIÓN 1: THE PERFECT GIRL ---
+            else if (currentTrackIndex === 1) {
+                if (seconds >= 0.5 && seconds < 6.5) showIntroBlock(tpgTexts[0]);
+                else if (seconds >= 6.5 && seconds < 7) hideIntroBlock(tpgTexts[0]);
+                else if (seconds >= 7 && seconds < 14.5) showIntroBlock(tpgTexts[1]);
+                else if (seconds >= 14.5 && seconds < 15) hideIntroBlock(tpgTexts[1]);
+                else if (seconds >= 15 && seconds < 23.0) showIntroBlock(tpgTexts[2]);
+                else if (seconds >= 23.0 && seconds < 35.0) hideIntroBlock(tpgTexts[2]);
+                else if (seconds >= 35.0 && seconds < 42.0) showIntroBlock(tpgTexts[3]);
+                else if (seconds >= 42.0 && seconds < 65.0) hideIntroBlock(tpgTexts[3]);
+                else if (seconds >= 65.0 && seconds < 72.0) showIntroBlock(tpgTexts[4]);
+                else if (seconds >= 72.0 && seconds < 100.0) hideIntroBlock(tpgTexts[4]);
+                else if (seconds >= 100.0 && seconds < 108.0) showIntroBlock(tpgTexts[5]);
+                else if (seconds >= 108.0 && remaining > 15.0) hideIntroBlock(tpgTexts[5]);
+                else if (remaining <= 15.0 && remaining > 2.0) {
+                    hideIntroBlock(tpgTexts[5]); showIntroBlock(tpgTexts[6]);
+                    document.body.className = "transition-to-iwby"; playerBar.className = "player-bar show glow-transit-iwby";
+                } else if (remaining <= 2.0) { hideIntroBlock(tpgTexts[6]); }
+            }
+
+            // --- CANCIÓN 2: I WANNA BE YOURS (con "Por eso te amo" breve y transición a Cuco) ---
+            else if (currentTrackIndex === 2) {
+                if (seconds >= 0.5 && seconds < 6.5) showIntroBlock(iwbyTexts[0]);
+                else if (seconds >= 6.5 && seconds < 7) hideIntroBlock(iwbyTexts[0]);
+                else if (seconds >= 7 && seconds < 13.5) showIntroBlock(iwbyTexts[1]);
+                else if (seconds >= 13.5 && seconds < 14) hideIntroBlock(iwbyTexts[1]);
+                else if (seconds >= 14 && seconds < 19.5) showIntroBlock(iwbyTexts[2]);
+                else if (seconds >= 19.5 && seconds < 105) hideIntroBlock(iwbyTexts[2]);
+                else if (seconds >= 105 && seconds < 110) showIntroBlock(iwbyTexts[3]);
+                else if (seconds >= 110 && seconds < 150) hideIntroBlock(iwbyTexts[3]);
+                else if (seconds >= 150 && seconds < 158) {
+                    showIntroBlock(iwbyTexts[4]);
+                }
+                else if (seconds >= 158 && seconds < 167) {
+                    hideIntroBlock(iwbyTexts[4]);
+                    showIntroBlock(iwbyTexts[5]);
+                }
+                else if (seconds >= 167 && seconds < 185) {
+                    hideIntroBlock(iwbyTexts[5]);
+                    showIntroBlock(iwbyTexts[6]); // "Por eso te amo"
+                }
+                else if (seconds >= 185 && seconds < 192) {
+                    hideIntroBlock(iwbyTexts[6]);
+                }
+                else if (remaining <= 13.0 && remaining > 7.0) {
+                    hideIntroBlock(iwbyTexts[6]);
+                    showIntroBlock(iwbyTexts[7]); // "El cosmos se diluye..."
+                    document.body.className = "transition-to-cuco";
+                    playerBar.className = "player-bar show glow-transit-cuco";
+                } else if (remaining <= 7.0 && remaining > 2.0) {
+                    hideIntroBlock(iwbyTexts[7]);
+                    showIntroBlock(iwbyTexts[8]); // "Lo que siento es un jardín..."
+                } else if (remaining <= 2.0) {
+                    hideIntroBlock(iwbyTexts[8]);
+                }
+            }
+            // --- CANCIÓN 3: LO QUE SIENTO (CUCO) - con frase bilingüe y detalles salteados ---
+            else if (currentTrackIndex === 3) {
+                if (seconds >= 0.5 && seconds < 6.5) showIntroBlock(cucoTexts[0]);
+                else if (seconds >= 6.5 && seconds < 7) hideIntroBlock(cucoTexts[0]);
+                else if (seconds >= 7 && seconds < 16.5) showIntroBlock(cucoTexts[1]);
+                else if (seconds >= 16.5 && seconds < 17.5) hideIntroBlock(cucoTexts[1]);
+                else if (seconds >= 17.5 && seconds < 24.5) showIntroBlock(cucoTexts[2]);
+                else if (seconds >= 24.5 && seconds < 25.5) hideIntroBlock(cucoTexts[2]);
+                else if (seconds >= 25.5 && seconds < 33.0) showIntroBlock(cucoTexts[3]);
+                else if (seconds >= 33.0 && seconds < 34.0) hideIntroBlock(cucoTexts[3]);
+                else if (seconds >= 34.0 && seconds < 42.0) showIntroBlock(cucoTexts[4]);
+                else if (seconds >= 42.0 && seconds < 43.0) hideIntroBlock(cucoTexts[4]);
+                else if (seconds >= 60.0 && remaining > 12.0) hideIntroBlock(cucoTexts[4]);
+                else if (remaining <= 12.0 && remaining > 2.0) showIntroBlock(cucoTexts[5]);
+                else if (remaining <= 2.0) hideIntroBlock(cucoTexts[5]);
+            }
+        }
+
+        function showIntroBlock(element) {
+            if (element && element.style.display !== "block") {
+                element.style.display = "block";
+                setTimeout(() => { element.classList.add('visible'); }, 50);
+            }
+        }
+
+        function hideIntroBlock(element) {
+            if (element && element.classList.contains('visible')) {
+                element.classList.remove('visible');
+                setTimeout(() => { element.style.display = "none"; }, 1000);
+            }
+        }
+
+        function hideAllIntroBlocks() {
+            [...eabTexts, ...tpgTexts, ...iwbyTexts, ...cucoTexts].forEach(el => {
+                if (el) { el.classList.remove('visible'); el.style.display = "none"; }
+            });
+        }
+
+        function generateStaticGlitter(mode) {
+            let totalGlitters = mode === "eab" ? 40 : mode === "cuco" ? 70 : 60;
+            for (let i = 0; i < totalGlitters; i++) {
+                const glitter = document.createElement('div');
+                glitter.classList.add('glitter-sparkle');
+                const size = Math.random() * 3 + 1;
+                glitter.style.width = `${size}px`;
+                glitter.style.height = `${size}px`;
+                glitter.style.left = `${Math.random() * 100}%`;
+                glitter.style.top = `${Math.random() * 100}%`;
+                glitter.style.animationDelay = `${Math.random() * 3}s`;
+
+                if (mode === "iwby") {
+                    if (Math.random() > 0.5) glitter.style.background = "rgba(0, 212, 255, 0.6)";
+                    else if (Math.random() > 0.7) glitter.style.background = "rgba(255, 0, 127, 0.6)";
+                    else glitter.style.background = "rgba(255, 255, 255, 0.7)";
+                } else if (mode === "tpg") {
+                    if (Math.random() > 0.5) glitter.style.background = "rgba(186, 0, 255, 0.6)";
+                    else if (Math.random() > 0.7) glitter.style.background = "rgba(0, 212, 255, 0.5)";
+                    else glitter.style.background = "rgba(255, 255, 255, 0.6)";
+                } else if (mode === "eab") {
+                    if (Math.random() > 0.5) glitter.style.background = "rgba(255, 251, 0, 0.6)";
+                    else if (Math.random() > 0.7) glitter.style.background = "rgba(255, 0, 127, 0.5)";
+                    else glitter.style.background = "rgba(255, 255, 255, 0.7)";
+                } else if (mode === "cuco") {
+                    if (Math.random() > 0.5) glitter.style.background = "rgba(247, 37, 133, 0.6)";
+                    else if (Math.random() > 0.7) glitter.style.background = "rgba(114, 9, 183, 0.5)";
+                    else glitter.style.background = "rgba(255, 255, 255, 0.7)";
+                }
+                effectsLayer.appendChild(glitter);
+            }
+        }
+
+        function startStarSnowfall() {
+            if (snowIntervalId) clearInterval(snowIntervalId);
+
+            snowIntervalId = setInterval(() => {
+                if ((currentTrackIndex > 3) || globalAudio.paused) {
+                    clearInterval(snowIntervalId);
+                    return;
+                }
+
+                for (let i = 0; i < 2; i++) {
+                    const star = document.createElement('div');
+                    star.classList.add('star-snow');
+                    const size = Math.random() * 4 + 2;
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    star.style.left = `${Math.random() * 110 - 5}%`;
+                    star.style.top = `-40px`;
+
+                    const duration = Math.random() * 6 + 4;
+                    star.style.animation = `starFallVertical ${duration}s forwards linear`;
+
+                    const rand = Math.random();
+                    if (currentTrackIndex === 2) {
+                        if (rand > 0.65) {
+                            star.style.background = "#00d2ff";
+                            star.style.boxShadow = "0 0 12px #00d2ff, -3px -10px 15px rgba(0, 212, 255, 0.4)";
+                        } else if (rand > 0.35) {
+                            star.style.background = "#ff007f";
+                            star.style.boxShadow = "0 0 10px #ff007f, -3px -10px 15px rgba(255, 0, 127, 0.4)";
+                        } else if (rand > 0.15) {
+                            star.style.background = "#ffe600";
+                            star.style.boxShadow = "0 0 12px #ffe600, -2px -8px 10px rgba(255, 230, 0, 0.3)";
+                        } else {
+                            star.style.background = "#ffffff";
+                            star.style.boxShadow = "0 0 8px #ffffff, -3px -10px 10px rgba(255, 255, 255, 0.3)";
+                        }
+                    } else if (currentTrackIndex === 1) {
+                        if (rand > 0.60) {
+                            star.style.background = "#ba00ff";
+                            star.style.boxShadow = "0 0 14px #ba00ff, 0 0 8px rgba(186, 0, 255, 0.6)";
+                        } else if (rand > 0.30) {
+                            star.style.background = "#00d2ff";
+                            star.style.boxShadow = "0 0 10px #00d2ff, 0 0 6px rgba(0, 212, 255, 0.5)";
+                        } else {
+                            star.style.background = "#220033";
+                            star.style.boxShadow = "0 0 6px #ffffff";
+                        }
+                        star.style.borderRadius = "2px";
+                        star.style.height = `${size * 2.5}px`;
+                    } else if (currentTrackIndex === 0) {
+                        if (rand > 0.6) {
+                            star.style.background = "#fffb00";
+                            star.style.boxShadow = "0 0 10px #fffb00, 0 0 4px rgba(255, 251, 0, 0.5)";
+                        } else if (rand > 0.3) {
+                            star.style.background = "#ff4e50";
+                            star.style.boxShadow = "0 0 8px #ff4e50, 0 0 4px rgba(255, 78, 80, 0.4)";
+                        } else {
+                            star.style.background = "#ffffff";
+                            star.style.boxShadow = "0 0 6px rgba(255, 255, 255, 0.6)";
+                        }
+                    } else if (currentTrackIndex === 3) {
+                        if (rand > 0.6) {
+                            star.style.background = "#f72585";
+                            star.style.boxShadow = "0 0 14px #f72585, 0 0 8px rgba(247, 37, 133, 0.6)";
+                        } else if (rand > 0.3) {
+                            star.style.background = "#b5179e";
+                            star.style.boxShadow = "0 0 12px #b5179e, 0 0 6px rgba(181, 23, 158, 0.5)";
+                        } else {
+                            star.style.background = "#ffffff";
+                            star.style.boxShadow = "0 0 8px rgba(255, 255, 255, 0.7)";
+                        }
+                    }
+                    effectsLayer.appendChild(star);
+                    setTimeout(() => { star.remove(); }, duration * 1000 + 500);
+                }
+            }, 180);
+        }
+
+        function startCucoAnimations() {
+            if (cucoAnimIntervalId) clearInterval(cucoAnimIntervalId);
+            cucoAnimIntervalId = setInterval(() => {
+                if (currentTrackIndex !== 3 || globalAudio.paused) {
+                    clearInterval(cucoAnimIntervalId);
+                    return;
+                }
+                for (let i = 0; i < 3; i++) {
+                    const petal = document.createElement('div');
+                    petal.classList.add('floating-petal');
+                    petal.style.left = `${Math.random() * 100}%`;
+                    petal.style.top = `${Math.random() * 100}%`;
+                    petal.style.animationDuration = `${Math.random() * 5 + 6}s`;
+                    effectsLayer.appendChild(petal);
+                    setTimeout(() => { petal.remove(); }, 9000);
+                }
+                if (Math.random() > 0.6) {
+                    const bubble = document.createElement('div');
+                    bubble.classList.add('bubble-blur');
+                    bubble.style.left = `${Math.random() * 100}%`;
+                    bubble.style.top = `${Math.random() * 100}%`;
+                    effectsLayer.appendChild(bubble);
+                    setTimeout(() => { bubble.remove(); }, 10000);
+                }
+                if (Math.random() > 0.7) {
+                    const shooter = document.createElement('div');
+                    shooter.classList.add('shooting-star-cuco');
+                    shooter.style.left = `${Math.random() * 80}%`;
+                    shooter.style.top = `${Math.random() * 70}%`;
+                    effectsLayer.appendChild(shooter);
+                    setTimeout(() => { shooter.remove(); }, 2500);
+                }
+            }, 700);
+        }
+
+        function showTenorPopUp(postId, altText) {
+            gifPopUp.style.display = "block";
+            gifContainer.innerHTML = `
+                <div class="tenor-gif-embed" data-postid="${postId}" data-share-method="host" data-aspect-ratio="1.0" data-width="100%">
+                    <a href="https://tenor.com/view/hide-${postId}">${altText}</a>
+                </div>
+            `;
+            const oldScript = document.getElementById('tenor-dynamic-script');
+            if (oldScript) oldScript.remove();
+
+            const newScript = document.createElement('script');
+            newScript.id = 'tenor-dynamic-script';
+            newScript.type = 'text/javascript';
+            newScript.src = "https://tenor.com/embed.js";
+            newScript.async = true;
+            document.body.appendChild(newScript);
+
+            setTimeout(() => { gifPopUp.classList.add('show'); }, 50);
+            setTimeout(() => {
+                gifPopUp.classList.remove('show');
+                setTimeout(() => { gifPopUp.style.display = "none"; gifContainer.innerHTML = ""; }, 300);
+            }, 4200);
+        }
+
+        function resetCinematics() {
+            document.body.className = "";
+            playerBar.className = "player-bar";
+            mainContainer.classList.remove('cinematic-fade');
+            effectsLayer.style.display = "none";
+            effectsLayer.innerHTML = "";
+            hideAllIntroBlocks();
+            if (snowIntervalId) { clearInterval(snowIntervalId); snowIntervalId = null; }
+            if (cucoAnimIntervalId) { clearInterval(cucoAnimIntervalId); cucoAnimIntervalId = null; }
+            triggers = { sec8: false, sec33: false, textActs: false, snowActive: false, cucoAnimations: false };
+        }
+
+        function formatTime(seconds) {
+            const min = Math.floor(seconds / 60);
+            const sec = Math.floor(seconds % 60);
+            return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        function updateActiveCardVisuals() {
+            songCards.forEach((card, idx) => {
+                const cardIcon = document.getElementById(`icon-${idx}`);
+                if (idx === currentTrackIndex && !globalAudio.paused) {
+                    card.classList.add('active-card');
+                    if (cardIcon) cardIcon.innerText = "⏸";
+                } else {
+                    card.classList.remove('active-card');
+                    if (cardIcon) cardIcon.innerText = "▶";
+                }
+            });
+        }
+
+        globalAudio.addEventListener('ended', () => { nextSong(); });
+    </script>
+</body>
+</html>
